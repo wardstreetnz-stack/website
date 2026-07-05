@@ -1,0 +1,147 @@
+npx create-next-app@latest ward-street
+✔ TypeScript → Yes
+✔ Tailwind → Yes
+✔ App Router → Yes
+✔ ESLint → Yes
+✔ src directory → No
+✔ Turbopack → Yes
+cd ward-street
+npm install framer-motion
+import "./globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "WARD STREET",
+  description: "Premium Creative Production",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+
+export default function Home() {
+  return (
+    <main className="bg-black text-white overflow-hidden">
+      <Navbar />
+      <Hero />
+    </main>
+  );
+}
+"use client";
+
+import Link from "next/link";
+
+export default function Navbar() {
+  return (
+    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/20">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-6">
+
+        <Link
+          href="/"
+          className="text-2xl font-bold tracking-[0.3em]"
+        >
+          WARD STREET
+        </Link>
+
+        <nav className="hidden md:flex gap-10 uppercase text-sm tracking-widest">
+
+          <a href="#services">Services</a>
+
+          <a href="#portfolio">Portfolio</a>
+
+          <a href="#about">About</a>
+
+          <a href="#contact">Contact</a>
+
+        </nav>
+
+      </div>
+    </header>
+  );
+}
+"use client";
+
+import { motion } from "framer-motion";
+
+export default function Hero() {
+  return (
+    <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
+
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#1d1d1d,black)]" />
+
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: 1,
+        }}
+        className="relative z-10 px-8"
+      >
+        <p className="tracking-[0.6em] uppercase text-sm text-neutral-400 mb-8">
+          Premium Creative Production
+        </p>
+
+        <h1 className="text-6xl md:text-8xl font-black uppercase leading-none">
+          WARD
+          <br />
+          STREET
+        </h1>
+
+        <p className="mt-10 text-xl text-neutral-300 max-w-xl mx-auto">
+          Video.
+          Brand Activations.
+          Live Production.
+          Audio Production.
+        </p>
+
+        <button className="mt-12 border border-white px-8 py-4 uppercase tracking-widest hover:bg-white hover:text-black duration-300">
+          View Our Work
+        </button>
+
+      </motion.div>
+
+    </section>
+  );
+}
+@import "tailwindcss";
+
+:root{
+    --background:#050505;
+    --foreground:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--background);
+    color:var(--foreground);
+    font-family:Inter,sans-serif;
+}
+
+button{
+    cursor:pointer;
+}
+
+section{
+    min-height:100vh;
+}
+npm run dev
+http://localhost:3000
